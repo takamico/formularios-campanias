@@ -1,0 +1,23 @@
+{
+  "actualizado": "2026-12-08T21:30:00-05:00",
+  "campanas": {
+    "osaki-calle-109": {
+      "titulo": "Osaki en la calle 109",
+      "texto": "Estamos muy cerca de nuestra próxima apertura y tus platos favoritos van a estar más cerca. Déjanos tus datos y te contamos todas las novedades.",
+      "marca": "osaki",
+      "color": "#808B63",
+      "mensaje_gracias": "Ya tenemos tus datos. Te vamos a contar primero que nadie cuándo abrimos en la 109.",
+      "fecha_inicio": "2026-12-01",
+      "fecha_fin": "2027-02-28"
+    },
+    "cenas-navidenas-2026": {
+      "titulo": "Cenas navideñas",
+      "texto": "Este diciembre la cena la ponemos nosotros. Déjanos tus datos y te contamos menús, fechas y opciones para tu grupo.",
+      "marca": "takami",
+      "color": "#000000",
+      "mensaje_gracias": "Listo. En los próximos días te escribimos con menús y fechas disponibles.",
+      "fecha_inicio": "2026-11-15",
+      "fecha_fin": "2026-12-31"
+    }
+  }
+}

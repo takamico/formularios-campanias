@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Takami</title>
+<link rel="icon" href="logos/takami.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tk-black:#000; --tk-white:#fff; --tk-bg:#F3F3F3; --tk-gray:#9E9E9E; --tk-text-2:#595959;
+    --tk-error:#B3261E;
+    --c-principal:#000; --c-texto:#000; --c-sobre-principal:#fff;
+    --tk-font:'Montserrat','Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--tk-bg);color:var(--tk-black);font-family:var(--tk-font);-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;display:flex;flex-direction:column}
+
+  /* Barra superior Takami */
+  .tk-bar{background:var(--tk-black);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0}
+  .tk-bar img{height:28px;width:auto;display:block}
+  .tk-bar .marca{height:26px}
+
+  /* Encabezado de campaña */
+  .hero{border-top:1px solid #2a2a2a;position:relative;background:var(--c-principal);color:var(--c-sobre-principal);overflow:hidden}
+  .hero-in{position:relative;max-width:640px;margin:0 auto;padding:56px 24px 40px}
+  .eyebrow{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-bottom:12px}
+  h1{font-weight:800;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(28px,6vw,40px);line-height:1.05}
+  .hero p{margin-top:16px;font-size:15px;line-height:1.55;max-width:52ch;opacity:.95}
+
+  /* Formulario */
+  main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:0 24px 56px}
+  .tarjeta{background:var(--tk-white);padding:32px 28px;margin-top:-1px}
+  .campo{margin-bottom:28px}
+  .campo:last-of-type{margin-bottom:8px}
+  label.etq,legend.etq{display:block;font-size:13px;font-weight:600;letter-spacing:.02em;margin-bottom:10px;color:var(--tk-black)}
+  .req{color:var(--tk-text-2);font-weight:500}
+  input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select{
+    width:100%;font:500 16px var(--tk-font);color:var(--tk-black);background:transparent;
+    border:0;border-bottom:1px solid var(--tk-gray);border-radius:0;padding:10px 0;outline:none;
+    transition:border-color .15s;-webkit-appearance:none;appearance:none}
+  select{background-image:linear-gradient(45deg,transparent 50%,#000 50%),linear-gradient(135deg,#000 50%,transparent 50%);
+    background-position:calc(100% - 10px) 52%,calc(100% - 5px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:24px}
+  input::placeholder{color:#B5B5B5;font-weight:400}
+  input:focus,select:focus{border-bottom:2px solid var(--c-principal);padding-bottom:9px}
+  .tel{display:flex;align-items:flex-end;gap:12px}
+  .tel .pref{font:600 16px var(--tk-font);padding:10px 0;border-bottom:1px solid var(--tk-gray);color:var(--tk-text-2)}
+  .tel input{flex:1}
+  fieldset{border:0}
+  .opciones{display:flex;flex-wrap:wrap;gap:10px}
+  .op{position:relative}
+  .op input{position:absolute;opacity:0;pointer-events:none}
+  .op span{display:inline-block;padding:10px 20px;border:1px solid var(--tk-gray);font-size:14px;font-weight:500;cursor:pointer;transition:all .12s;user-select:none}
+  .op input:checked+span{background:var(--c-principal);border-color:var(--c-principal);color:var(--c-sobre-principal)}
+  .op input:focus-visible+span{outline:2px solid var(--c-principal);outline-offset:2px}
+  .ayuda{font-size:12px;color:var(--tk-text-2);margin-top:6px}
+  .error-msg{display:none;font-size:12px;font-weight:500;color:var(--tk-error);margin-top:6px}
+  .campo.invalido .error-msg{display:block}
+  .campo.invalido input,.campo.invalido select,.campo.invalido .pref{border-bottom-color:var(--tk-error)}
+  .campo.invalido .op span{border-color:var(--tk-error)}
+
+  .terminos{display:flex;gap:12px;align-items:flex-start;margin:28px 0 0;padding-top:24px;border-top:1px solid #E4E4E4}
+  .terminos input{appearance:none;-webkit-appearance:none;flex-shrink:0;width:20px;height:20px;border:1.5px solid var(--tk-black);margin-top:1px;cursor:pointer;display:grid;place-content:center}
+  .terminos input:checked{background:var(--c-principal);border-color:var(--c-principal)}
+  .terminos input:checked::after{content:"";width:5px;height:10px;border:solid var(--c-sobre-principal);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .terminos label{font-size:12.5px;line-height:1.55;color:var(--tk-text-2);cursor:pointer}
+  .terminos a{color:var(--tk-black);font-weight:600;text-underline-offset:2px}
+  .terminos-campo.invalido input{border-color:var(--tk-error)}
+
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+  button{margin-top:28px;width:100%;font:700 14px var(--tk-font);letter-spacing:.14em;text-transform:uppercase;
+    background:var(--c-principal);color:var(--c-sobre-principal);border:0;padding:18px;cursor:pointer;transition:opacity .15s}
+  button:hover{opacity:.88}
+  button:disabled{opacity:.5;cursor:wait}
+  .aviso{display:none;margin-top:16px;font-size:13px;color:var(--tk-error);font-weight:500}
+
+  /* Estado final */
+  .gracias{display:none;text-align:left;padding:48px 28px}
+  .gracias .check{width:48px;height:48px;border-radius:50%;background:var(--c-principal);display:grid;place-content:center;margin-bottom:24px}
+  .gracias .check::after{content:"";width:10px;height:20px;border:solid var(--c-sobre-principal);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-2px,-2px)}
+  .gracias h2{font-weight:800;text-transform:uppercase;font-size:24px;margin-bottom:12px}
+  .gracias p{font-size:15px;line-height:1.55;color:var(--tk-text-2)}
+  .listo .tarjeta form{display:none}
+  .listo .gracias{display:block}
+
+  footer{text-align:center;font-size:11px;color:var(--tk-text-2);padding:24px;letter-spacing:.06em}
+  footer a{color:inherit}
+
+  @media (max-width:480px){
+    .tk-bar{padding:0 16px} main{padding:0 0 40px} .tarjeta{padding:28px 20px}
+    .hero-in{padding:40px 20px 32px}
+  }
+  .cargando .hero,.cargando main{visibility:hidden}
+  .no-disponible .hero-in p{max-width:44ch}
+</style>
+</head>
+<body class="cargando">
+<header class="tk-bar">
+  <img src="logos/takami.png" alt="Takami">
+  <img id="logoMarca" class="marca" alt="" hidden>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-in">
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="titulo"></h1>
+    <p id="descripcion"></p>
+  </div>
+</section>
+
+<main id="app">
+  <div class="tarjeta">
+    <form id="form" novalidate>
+      <div class="campo" data-campo="nombre">
+        <label class="etq" for="nombre">Nombre completo <span class="req">*</span></label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Como quieres que te llamemos" maxlength="120">
+        <div class="error-msg">Escribe tu nombre y apellido.</div>
+      </div>
+      <div class="campo" data-campo="celular">
+        <label class="etq" for="celular">Celular <span class="req">*</span></label>
+        <div class="tel">
+          <span class="pref">+57</span>
+          <input id="celular" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="300 123 4567" maxlength="14">
+        </div>
+        <div class="error-msg">Debe ser un celular colombiano de 10 dígitos que empiece por 3.</div>
+      </div>
+      <div class="campo" data-campo="correo">
+        <label class="etq" for="correo">Correo <span class="req">*</span></label>
+        <input id="correo" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com" maxlength="160">
+        <div class="error-msg">Revisa el correo, parece incompleto.</div>
+      </div>
+
+      <!-- Trampa anti-bots: invisible para personas -->
+      <div class="hp" aria-hidden="true"><label>Empresa<input name="empresa" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="campo terminos-campo" data-campo="acepta_terminos">
+        <div class="terminos">
+          <input id="acepta" name="acepta_terminos" type="checkbox">
+          <label for="acepta">Autorizo a TAKAMI S.A. a tratar mis datos personales para enviarme información de esta y otras campañas, de acuerdo con su <a id="linkTerminos" href="#" target="_blank" rel="noopener">Política de Tratamiento de Datos Personales</a>.</label>
+        </div>
+        <div class="error-msg">Para enviar el formulario necesitamos tu autorización.</div>
+      </div>
+
+      <button type="submit" id="btn">Enviar</button>
+      <div class="aviso" id="aviso"></div>
+    </form>
+
+    <div class="gracias" role="status">
+      <div class="check"></div>
+      <h2>¡Gracias!</h2>
+      <p id="graciasTexto"></p>
+    </div>
+  </div>
+</main>
+
+<footer>TAKAMI S.A. · <a href="https://takami.co" target="_blank" rel="noopener">takami.co</a></footer>
+
+<script>
+/* Única configuración: el webhook de producción de n8n que guarda los registros. */
+const ENDPOINT = 'https://takami-analitica.app.n8n.cloud/webhook/formularios/registro';
+const URL_POLITICA = 'https://takami.co/politica-de-tratamiento-de-datos/';
+
+(async function(){
+  const $ = s => document.querySelector(s);
+  const params = new URLSearchParams(location.search);
+  const slug = (params.get('c') || '').trim().toLowerCase();
+
+  /* ---------- Campaña: viene de campanas.json, que n8n publica desde la hoja maestra ---------- */
+  let C = null;
+  try {
+    const r = await fetch('campanas.json?v=' + Date.now(), {cache: 'no-store'});
+    const datos = await r.json();
+    C = (datos.campanas || {})[slug] || null;
+  } catch (e) { C = null; }
+  const hoy = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Bogota'}).format(new Date()); // yyyy-mm-dd
+  const vigente = C && (!C.fecha_inicio || hoy >= C.fecha_inicio) && (!C.fecha_fin || hoy <= C.fecha_fin);
+
+  if (!vigente){
+    document.body.classList.add('no-disponible');
+    $('#eyebrow').textContent = 'Takami';
+    $('#titulo').textContent = 'Este formulario no está disponible';
+    $('#descripcion').innerHTML = 'La campaña terminó o el enlace no es correcto. Encuentra todas nuestras novedades en <a href="https://takami.co" style="color:#fff">takami.co</a>.';
+    $('#app').remove();
+    document.body.classList.remove('cargando');
+    return;
+  }
+
+  /* ---------- Pintar encabezado ---------- */
+  document.title = C.titulo + ' · Takami';
+  document.documentElement.style.setProperty('--c-principal', C.color || '#000000');
+  $('#titulo').textContent = C.titulo;
+  $('#descripcion').textContent = C.texto || '';
+  $('#eyebrow').textContent = C.marca && C.marca !== 'takami' ? C.marca : 'Takami';
+  $('#linkTerminos').href = URL_POLITICA;
+  $('#graciasTexto').textContent = C.mensaje_gracias || '';
+  if (C.marca && C.marca !== 'takami'){
+    const l = $('#logoMarca');
+    l.onload = () => { l.hidden = false; };
+    l.alt = C.marca; l.src = 'logos/' + encodeURIComponent(C.marca) + '.png';  // si no existe el logo, no se muestra
+  }
+  document.body.classList.remove('cargando');
+
+  /* ---------- Validación en el navegador (n8n vuelve a validar) ---------- */
+  const normCel = v => { let d = String(v).replace(/\D/g, ''); if (d.length === 12 && d.startsWith('57')) d = d.slice(2); return d; };
+  const reglas = {
+    nombre: v => v.trim().split(/\s+/).filter(Boolean).length >= 2,
+    celular: v => /^3\d{9}$/.test(normCel(v)),
+    correo: v => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v.trim()),
+  };
+  $('#celular').addEventListener('input', e => {
+    const d = normCel(e.target.value).slice(0, 10);
+    e.target.value = [d.slice(0,3), d.slice(3,6), d.slice(6)].filter(Boolean).join(' ');
+  });
+  ['input','change'].forEach(ev => document.addEventListener(ev, e => {
+    const c = e.target.closest('.campo'); if (c) c.classList.remove('invalido');
+  }));
+  const marcar = campos => document.querySelectorAll('.campo').forEach(c => c.classList.toggle('invalido', campos.includes(c.dataset.campo)));
+
+  /* ---------- Envío a n8n: una ejecución por respuesta ---------- */
+  $('#form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, aviso = $('#aviso'), btn = $('#btn');
+    aviso.style.display = 'none';
+    const malos = Object.keys(reglas).filter(k => !reglas[k](f[k].value));
+    if (!f.acepta_terminos.checked) malos.push('acepta_terminos');
+    marcar(malos);
+    if (malos.length){ document.querySelector(`[data-campo="${malos[0]}"]`).scrollIntoView({behavior:'smooth', block:'center'}); return; }
+
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          campana: slug,
+          nombre: f.nombre.value, celular: f.celular.value, correo: f.correo.value,
+          acepta_terminos: f.acepta_terminos.checked,
+          empresa: f.empresa.value,                 // trampa anti-bots
+          user_agent: navigator.userAgent,
+          utm_source: params.get('utm_source'), utm_medium: params.get('utm_medium'), utm_campaign: params.get('utm_campaign'),
+        }),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.ok){ $('#app').classList.add('listo'); window.scrollTo({top:0, behavior:'smooth'}); return; }
+      if (out.errores && out.errores.length){ marcar(out.errores); throw new Error(out.mensaje || 'Revisa los campos marcados.'); }
+      throw new Error(out.mensaje || 'No pudimos guardar tus datos.');
+    } catch (err) {
+      aviso.textContent = (err instanceof TypeError ? 'No pudimos conectarnos.' : err.message) + ' Intenta de nuevo en un momento.';
+      aviso.style.display = 'block';
+    } finally {
+      if (!$('#app').classList.contains('listo')){ btn.disabled = false; btn.textContent = 'Enviar'; }
+    }
+  });
+})();
+</script>
+</body>
+</html>
